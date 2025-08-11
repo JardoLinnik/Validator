@@ -3,6 +3,7 @@ from models import VacationPeriod, DeveloperSchedule, TeamSchedule
 
 def validate_vacation(schedule: DeveloperSchedule, team_schedule: TeamSchedule) -> list[str]:
     errors = []
+    total_days = sum((p.end - p.start).days + 1 for p in shedule.periods)
 
     for period in periods:
         if period.start >=period.end :
@@ -19,6 +20,9 @@ def validate_vacation(schedule: DeveloperSchedule, team_schedule: TeamSchedule) 
         days = (period.end - period.start).days + 1
         if days < 3:
             errors.append("В каждом периоде должно быть не менее 2 выходных и 1 рабочего дня.")
+    
+    if total_days>28:
+        errors.append("Суммарная продолжительность отпуска не должна превышать 28 дней.")
     
     
     
