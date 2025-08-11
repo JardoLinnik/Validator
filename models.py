@@ -11,3 +11,7 @@ class VacationPeriod:
 class DeveloperSchedule:
     developer_name: str
     periods: List[VacationPeriod]
+    
+@dataclass
+class TeamSchedule:
+    developers: List[DeveloperSchedule]  
