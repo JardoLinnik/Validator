@@ -15,5 +15,11 @@ def validate_vacation(schedule: DeveloperSchedule, team_schedule: TeamSchedule) 
                     if period.start <= other_period.end and period.end >= other.period.start:
                         errors.append(f"Отпуск пересекается с {other.developer_name}.")
        
+    for period in schedule.periods:
+        days = (period.end - period.start).days + 1
+        if days < 3:
+            errors.append("В каждом периоде должно быть не менее 2 выходных и 1 рабочего дня.")
+    
+    
     
 return errors 
