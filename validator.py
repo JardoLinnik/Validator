@@ -29,4 +29,7 @@ def validate_vacation(schedule: DeveloperSchedule, team_schedule: TeamSchedule) 
         if sorted_periods[i].end >=sorted_periods[i + 1].start:
             errors.append("Периоды отпуска одного разработчика пересекаются.")
     
+    if not any((p.end - p.start).days + 1 == 14 for p in schedule.periods):
+        errors.append("Должен быть хотя бы один период отпуска продолжительностью 14 дней.")
+    
 return errors 
