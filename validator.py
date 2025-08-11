@@ -24,6 +24,9 @@ def validate_vacation(schedule: DeveloperSchedule, team_schedule: TeamSchedule) 
     if total_days>28:
         errors.append("Суммарная продолжительность отпуска не должна превышать 28 дней.")
     
-    
+    sorted_periods = sorted(shedule.periods, key=lambda p: p.start)
+    for i in range(len(sorted_periods) - 1):
+        if sorted_periods[i].end >=sorted_periods[i + 1].start:
+            errors.append("Периоды отпуска одного разработчика пересекаются.")
     
 return errors 
